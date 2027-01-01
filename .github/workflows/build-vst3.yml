@@ -13,9 +13,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure CMake
+        shell: cmd
         run: cmake -B build -A x64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
       - name: Build VST3 and Standalone (Release)
+        shell: cmd
         run: cmake --build build --config Release --target KZSpaceReverb_VST3 KZSpaceReverb_Standalone --parallel
 
       - name: Upload Windows VST3 Artifact
